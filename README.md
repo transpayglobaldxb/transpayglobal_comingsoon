@@ -26,7 +26,6 @@ This Coming Soon page follows the exact design system from the **transpayglobal2
 - Animated particles (30 floating particles)
 - Ambient light beams
 - Glassmorphism UI elements (backdrop blur)
-- Smooth hover transitions and animations
 
 ## 🚀 Features
 
