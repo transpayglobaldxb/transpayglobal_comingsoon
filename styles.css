@@ -549,6 +549,39 @@ body {
   box-shadow: 0 8px 24px rgba(196, 169, 98, 0.4);
 }
 
+/* Contact Section */
+.contact-section {
+  margin-bottom: 2rem;
+  animation: fadeIn 2s ease-out 0.8s backwards;
+  text-align: center;
+}
+
+.contact-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+}
+
+.contact-email {
+  color: var(--secondary-500);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  border-bottom: 1px solid transparent;
+  display: inline-block;
+}
+
+.contact-email:hover {
+  color: var(--secondary-400);
+  border-bottom-color: var(--secondary-400);
+  transform: translateY(-1px);
+}
+
+.contact-email:active {
+  transform: translateY(0);
+}
+
 /* Footer Text */
 .footer-text {
   animation: fadeIn 2.2s ease-out 0.9s backwards;

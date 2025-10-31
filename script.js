@@ -4,9 +4,11 @@
 // Countdown Timer Configuration
 // ===================================
 
-// Set your launch date here (Year, Month (0-11), Day, Hour, Minute, Second)
-// Example: new Date(2025, 11, 31, 23, 59, 59) for December 31, 2025 at 11:59:59 PM
-const launchDate = new Date(2025, 11, 31, 23, 59, 59).getTime();
+// Set launch date to 15 days from now
+const currentTime = new Date();
+const launchDate = new Date(
+  currentTime.getTime() + 15 * 24 * 60 * 60 * 1000
+).getTime();
 
 // Update countdown every second
 const countdownInterval = setInterval(() => {
@@ -48,88 +50,6 @@ function formatNumber(num) {
 }
 
 // ===================================
-// Email Notification Form
-// ===================================
-
-function handleSubmit(event) {
-  event.preventDefault();
-
-  const emailInput = document.getElementById("emailInput");
-  const formMessage = document.getElementById("formMessage");
-  const email = emailInput.value.trim();
-
-  // Clear previous messages
-  formMessage.textContent = "";
-  formMessage.className = "form-message";
-
-  // Validate email
-  if (!email) {
-    showMessage("Please enter your email address.", "error");
-    return;
-  }
-
-  if (!isValidEmail(email)) {
-    showMessage("Please enter a valid email address.", "error");
-    return;
-  }
-
-  // Here you would typically send the email to your backend
-  // For now, we'll just show a success message
-
-  // Simulate API call with setTimeout
-  const submitBtn = document.querySelector(".submit-btn");
-  submitBtn.disabled = true;
-  submitBtn.style.opacity = "0.6";
-  submitBtn.innerHTML = "<span>Processing...</span>";
-
-  setTimeout(() => {
-    // Success
-    showMessage("🎉 Thank you! We'll notify you when we launch.", "success");
-    emailInput.value = "";
-
-    // Reset button
-    submitBtn.disabled = false;
-    submitBtn.style.opacity = "1";
-    submitBtn.innerHTML = `
-            <span>Notify Me</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-        `;
-
-    // Store email in localStorage (optional)
-    storeEmail(email);
-  }, 1500);
-}
-
-// Email validation function
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-// Show message function
-function showMessage(message, type) {
-  const formMessage = document.getElementById("formMessage");
-  formMessage.textContent = message;
-  formMessage.className = `form-message ${type}`;
-}
-
-// Store email in localStorage (optional)
-function storeEmail(email) {
-  try {
-    let emails = JSON.parse(localStorage.getItem("comingSoonEmails") || "[]");
-    if (!emails.includes(email)) {
-      emails.push(email);
-      localStorage.setItem("comingSoonEmails", JSON.stringify(emails));
-    }
-  } catch (error) {
-    console.error("Error storing email:", error);
-  }
-}
-
-// ===================================
 // Animated Particles Generation
 // ===================================
 
@@ -152,17 +72,6 @@ function createParticles() {
     particlesContainer.appendChild(particle);
   }
 }
-
-// ===================================
-// Keyboard Navigation Support
-// ===================================
-
-// Allow Enter key to submit form
-document.getElementById("emailInput")?.addEventListener("keypress", (event) => {
-  if (event.key === "Enter") {
-    handleSubmit(event);
-  }
-});
 
 // ===================================
 // Page Load Animations
@@ -195,25 +104,11 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 // ===================================
-// Social Media Links (Update these)
-// ===================================
-
-// Update the href attributes in HTML with your actual social media links
-// Or handle them programmatically if needed
-
-// ===================================
 // Analytics & Tracking (Optional)
 // ===================================
 
 // Add your analytics code here if needed
 // Example: Google Analytics, Facebook Pixel, etc.
-
-// Track email submissions
-function trackEmailSubmission(email) {
-  // Add your tracking code here
-  // Example: gtag('event', 'email_submit', { email_hash: hashEmail(email) });
-  console.log("Email submitted:", email);
-}
 
 // ===================================
 // Performance Optimization
@@ -230,17 +125,6 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // ===================================
 // Utility Functions
 // ===================================
-
-// Hash email for privacy in analytics (optional)
-function hashEmail(email) {
-  let hash = 0;
-  for (let i = 0; i < email.length; i++) {
-    const char = email.charCodeAt(i);
-    hash = (hash << 5) - hash + char;
-    hash = hash & hash;
-  }
-  return hash.toString(36);
-}
 
 // Console greeting (optional)
 console.log(
